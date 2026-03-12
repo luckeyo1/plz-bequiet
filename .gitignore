@@ -1,0 +1,11 @@
+# Firebase
+firebase-debug.log
+.firebase/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idx/
+.vscode/

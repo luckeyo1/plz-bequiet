@@ -1,14 +1,85 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silent Space - 무음 공간</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="label-mini">Silent Space</div>
+      <h1 id="main-title">무음 모드 설정</h1>
+    </header>
+
+    <!-- Timer Visual -->
+    <div class="timer-container">
+      <svg class="progress-svg" width="260" height="260" viewBox="0 0 260 260">
+        <!-- Outer decorative ring -->
+        <circle class="ring-outer" cx="130" cy="130" r="124" fill="none" stroke-width="1" />
+        <!-- Track -->
+        <circle class="ring-track" cx="130" cy="130" r="110" fill="none" stroke-width="2" />
+        <!-- Progress arc -->
+        <circle class="ring-progress" id="progress-circle" cx="130" cy="130" r="110" fill="none" stroke-width="2" />
+      </svg>
+      
+      <div class="timer-content">
+        <div id="timer-icon" class="timer-icon">🔕</div>
+        <div id="timer-label" class="timer-label">QR 스캔 완료</div>
+        <div id="timer-value" class="timer-value" style="display: none;">00:00:00</div>
+        <div id="timer-endtime" class="timer-endtime" style="display: none;"></div>
+      </div>
+    </div>
+
+    <!-- Phase 1: Intro -->
+    <div id="phase-intro" class="phase active">
+      <div class="info-box">
+        <div>지금 핸드폰을 <strong>무음 모드</strong>로 설정해주세요.</div>
+        <div class="device-guides">
+          <div class="guide-item">
+            <div class="guide-icon">📱</div>
+            <div>Android</div>
+            <div class="guide-detail">볼륨 버튼 길게</div>
+          </div>
+          <div class="divider"></div>
+          <div class="guide-item">
+            <div class="guide-icon">🍎</div>
+            <div>iPhone</div>
+            <div class="guide-detail">측면 스위치</div>
+          </div>
+        </div>
+      </div>
+      <button id="start-btn" class="cta-btn">무음 설정 완료 → 시작</button>
+    </div>
+
+    <!-- Phase 2: Active -->
+    <div id="phase-active" class="phase">
+      <div class="status-msg">
+        무음 모드가 활성화되었습니다<br />
+        1시간 후 알림이 다시 울립니다
+      </div>
+      <button id="pause-btn" class="secondary-link">일시 정지</button>
+    </div>
+
+    <!-- Phase 3: Done -->
+    <div id="phase-done" class="phase">
+      <div class="info-box" style="margin-bottom: 1.5rem;">
+        무음 1시간이 종료되었습니다.<br />
+        소리 설정을 복원해주세요.
+      </div>
+      <button id="restart-btn" class="cta-btn">다시 시작</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      Silent Space · 1HR Mode
+    </footer>
+  </div>
+
+  <audio id="audio-alarm" src="https://assets.mixkit.co/active_storage/sfx/1000/1000-preview.mp3"></audio>
+
+  <script type="module" src="main.js"></script>
 </body>
 </html>
