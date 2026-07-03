@@ -1,0 +1,29 @@
+name: Weekly Coffee Digest
+
+on:
+  schedule:
+    # 매주 월요일 오전 8시 (KST). GitHub cron은 UTC 기준이라 월요일 23:00 UTC = 화요일 08:00 KST가 되므로
+    # 월요일 08:00 KST를 원하면 일요일 23:00 UTC로 설정.
+    - cron: "0 23 * * 0"
+  workflow_dispatch: {}
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - run: npm install
+
+      - name: Send digest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          TO_EMAIL: ${{ secrets.TO_EMAIL }}
+          FROM_EMAIL: ${{ secrets.FROM_EMAIL }}
+        run: npm start

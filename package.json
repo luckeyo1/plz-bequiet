@@ -1,0 +1,18 @@
+{
+  "name": "coffee-digest",
+  "version": "1.0.0",
+  "description": "매주 커피 뉴스를 수집·큐레이션해 카드 이미지와 함께 메일로 발송하는 자동화",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "@napi-rs/canvas": "^1.0.2",
+    "resend": "^4.0.1",
+    "rss-parser": "^3.13.0"
+  }
+}
